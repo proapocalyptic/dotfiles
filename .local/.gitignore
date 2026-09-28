@@ -1,6 +1,39 @@
+# Installed app binaries, not config.
 opt/
 
-# fsmap index and reminder state: both are derived, and the index is a ~32M
-# SQLite file that is rebuilt in ~2.5s by the daily fsmap-index timer.
+# itch.io game installs: 1.1G of downloaded payloads and unpacked game dirs.
+itch/
+
+# ---------------------------------------------------------------------------
+# state/ is pure runtime state: caches, logs, shada/swap files, systemd timer
+# stamps. Nothing in here is authored by hand, so ignore all of it.
+#
+# It is also where some of the most dangerous files on this machine live:
+# state/syncthing/key.pem is the Syncthing device private key, and
+# state/opencode/kv.json plus state/gh/device-id are live identifiers.
+# ---------------------------------------------------------------------------
+state/*
+
+# ---------------------------------------------------------------------------
+# share/ is almost entirely derived: app caches, browser profiles, session
+# databases, downloaded corpora. It is 116G and ~229k files, and it contains
+# credentials that mode 600 does not protect from `git add`:
+#
+#   share/opencode/auth.json, share/opencode/account.json  live session tokens
+#   share/qutebrowser/webengine/                            cookies + history
+#
+# The single exception is navi/, which is hand-written cheatsheet content and
+# is the one thing under share/ worth backing up.
+#
+# Note the trailing slash and the `share/*` form rather than `share/`: git
+# cannot re-include a file whose parent directory is excluded, so excluding
+# the directory itself would make the navi exception below unreachable.
+# ---------------------------------------------------------------------------
+share/*
+!share/navi/
+
+# Derived fsmap data, called out separately because the index is a ~32M
+# SQLite file; it is rebuilt in ~2.5s by the daily fsmap-index timer. These
+# two are already covered by the rules above, kept explicit for the rationale.
 share/opencode/fsmap/
 state/opencode/fsmap/

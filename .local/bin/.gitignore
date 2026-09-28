@@ -1,2 +1,6 @@
 */
 !menu-*/
+
+# Zero-byte scratch files left behind by scripts that write via a temp name.
+# These are not config; they accumulate in the hundreds.
+.tmp.*
