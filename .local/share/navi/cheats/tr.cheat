@@ -1,0 +1,49 @@
+; tr.cheat — major uses of the tr filter (translate / delete / squeeze / complement)
+; All cheats read via `tr ... < file` and print to stdout; append `> out.txt` to save.
+; In-place edit idiom: `tr ... < file > file.tmp && mv file.tmp file`
+; Note: tr only handles single characters, never words/patterns — use sed/awk for those.
+
+% shell, text, case, tr
+# Convert a file's text case to uppercase or lowercase
+$ tr_args: echo -e "'[:upper:]' '[:lower:]'\n'[:lower:]' '[:upper:]'"
+$ file: ---
+
+tr <tr_args> < <file>
+
+% shell, text, translate, tr
+# Translate characters in a file: each char in SET1 becomes the matching char in SET2 (pairs picked together)
+; Choices: 'A-Za-z' 'N-ZA-Mn-za-m' = ROT13 obfuscation | 'atgc' 'tacg' = DNA complement (a<->t, g<->c) | 'aeiou' 'AEIOU' = capitalize vowels | '\n' ' ' = join lines into spaces
+$ mapping: echo -e "'A-Za-z' 'N-ZA-Mn-za-m'\n'atgc' 'tacg'\n'aeiou' 'AEIOU'\n'\\\\n' ' '"
+$ file: ---
+
+tr <mapping> < <file>
+
+% shell, text, delete, tr
+# Delete every character in the set (-d) from a file: strip carriage returns (CRLF->LF, dos2unix), strip spaces, collapse newlines...
+; Choices: '\r' carriage returns | ' ' spaces | '\n' newlines (joins file into one line) | '0-9' digits | 'a-z' lowercase letters
+$ delete: echo -e "'\\\\r'\n' '\n'\\\\n'\n'0-9'\n'a-z'"
+$ file: ---
+
+tr -d <delete> < <file>
+
+% shell, text, squeeze, tr
+# Squeeze repeated characters in a file into a single one (-s): collapse runs of spaces, whitespace, or blank lines
+; Choices: ' ' runs of spaces | '[:space:]' runs of any whitespace | '\n' blank lines
+$ squeeze: echo -e "' '\n'[:space:]'\n'\\\\n'"
+$ file: ---
+
+tr -s <squeeze> < <file>
+
+% shell, text, filter, tr
+# Keep ONLY the characters in the set (-cd) from a file: strip control chars, extract digits, sanitize URLs...
+; Choices: '\n[:print:]' printable + newlines (control chars stripped; full ANSI color removal needs sed 's/\x1b\[[0-9;]*m//g') | '[:print:]' printable only (drops newlines, one long line) | 'A-Za-z0-9-_' URL-safe chars | '[:alnum:]' letters + digits | '0-9' digits only | '[:space:]' whitespace only (drops visible chars)
+$ keep: echo -e "'\\\\n[:print:]'\n'[:print:]'\n'A-Za-z0-9-_'\n'[:alnum:]'\n'0-9'\n'[:space:]'"
+$ file: ---
+
+tr -cd <keep> < <file>
+
+% shell, text, split, tr
+# Replace every run of whitespace in a file with a single newline: one word per line (feeds sort | uniq -c for word frequencies)
+$ file: ---
+
+tr -s '[:space:]' '\n' < <file>

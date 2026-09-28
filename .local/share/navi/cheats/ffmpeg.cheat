@@ -1,0 +1,10 @@
+
+% ffmpeg, audio, video, convert
+
+# extract audio from video (match outfile extension to audio codec for best result)
+ffmpeg -i <infile> -vn -c:a copy <outfile>
+
+$ infile: ls
+$ outfile:
+
+

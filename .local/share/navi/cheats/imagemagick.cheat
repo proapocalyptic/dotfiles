@@ -1,0 +1,33 @@
+
+% image, imagemagick, color, transparency
+
+# make a specific color transparent in an image (with fuzz factor)
+magick <infile> -fuzz <fuzzpercent>% -transparent "<color_hex>" <outfile>
+
+# lower opacity uniformly (for solid images without existing transparency)
+magick <infile> -alpha set -channel a -evaluate set <opacity_percentage>% <outfile>
+
+# lower opacity relatively (preserves existing transparent sections/logos)
+magick <infile> -channel a -evaluate multiply <scale_factor> <outfile>
+
+# blend image into a solid background color (removes transparency)
+magick <infile> -background "<color_hex>" -alpha remove <outfile>
+
+# adjust image colors (brightness, saturation, hue)
+magick <infile> -modulate <brightness>,<saturation>,<hue> <outfile>
+
+# gets average color of image
+magick <infile> -resize 1x1 txt:
+
+# lower opacity proportionally to luminosity (brighter areas become more transparent)
+magick <infile> \( +clone -colorspace gray -negate -channel a -evaluate multiply <scale_factor> -alpha extract \) -alpha off -compose CopyOpacity -composite <outfile>
+
+# lower opacity proportionally to luminosity inverted (darker areas become more transparent)
+magick <infile> \( +clone -colorspace gray -channel a -evaluate multiply <scale_factor> -alpha extract \) -alpha off -compose CopyOpacity -composite <outfile>
+
+$ infile: ls -p | grep -v /
+$ fuzzpercent: echo "5 10 15 20 25 30 40 50" | tr ' ' '\n'
+$ opacity_percentage: echo "10 20 30 40 50 60 70 80 90" | tr ' ' '\n'
+$ scale_factor: echo "0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9" | tr ' ' '\n'
+$ color_hex: echo -e "#ebdbb2\n#6e1e70\n#5a3828\n#fea001"
+

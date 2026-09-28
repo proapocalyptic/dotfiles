@@ -1,0 +1,5 @@
+% javascript
+
+# Not terminal cmd. Get dimension of viewport in web inspector console.
+console.log(`${window.innerWidth}px x ${window.innerHeight}px`);
+```

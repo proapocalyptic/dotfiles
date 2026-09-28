@@ -1,0 +1,22 @@
+% ffmpeg, video
+
+# Get Video Info
+ffmpeg -i <video_file> -hide_banner
+
+# Convert Video to an animated, uncompressed gif file
+ffmpeg -i <video_file> <video_file>.gif
+
+# To convert a .avi file to an mpeg for dvd players
+ffmpeg -i <video_file>.avi -target pal-dvd -ps 2000000000 -aspect 16:9 <video_file>.mpeg
+
+# Extract audio or sound from a video file, and save it as MP3 file, use the following command:
+ffmpeg -i <video_file> -vn -ar 44100 -ac 2 -ab 320 -f mp3 <video_file>.mp3
+
+# Combine an audio file and a video file into a single multimedia file
+ffmpeg -i <audio_file> -i <video_file> <video_file>_w_audio.mpg
+
+# Add subtitle to a video file
+ffmpeg -i <video_file> -i <subtitle_file> -map 0 -map 1 -c copy -c:v libx264 -crf 23 -preset veryfast out_<video_file>
+
+# Add a cover poster or image to an audio file
+ffmpeg -loop 1 -i <image_file> -i <audio_file> -c:v libx264 -c:a aac

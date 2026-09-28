@@ -1,0 +1,19 @@
+% shell, text, case, sed
+# Convert piped text to lowercase or uppercase using sed
+$ case: echo -e '\\L\n\\U'
+$ text: ---
+
+echo "<text>" | sed 's/.*/<case>&/'
+
+% shell, archive, extract, aunpack, atool
+# Extract archives with aunpack. Set <delete> to empty (keep) or '&& gio trash "$f"' (delete)
+$ delete: echo -e "\n&& gio trash \"\$f\""
+
+for f in *.{zip,tar.gz,rar,7z}(N); do aunpack "$f"<delete>; done
+
+% shell, text, case, sed, file
+# Convert file case to lowercase or uppercase using sed (edit in-place)
+$ case: echo -e '\\L\n\\U'
+$ filename: ---
+
+sed -i 's/.*/<case>&/' <filename>

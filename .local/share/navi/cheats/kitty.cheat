@@ -1,0 +1,43 @@
+% kitty, window, size, icat
+# Prints the current kitty window size. Will work with split windows unlike hyprctl clients.
+kitty +kitten icat --print-window-size
+
+% kitty, font, choose, interactive
+# Open the interactive font selection menu to preview and change kitty fonts
+kitty +kitten choose-fonts
+
+% kitty, diff, compare, files
+# Launch kitty's built-in side-by-side diff viewer for two files
+$ file1: fd --type f . | head -200
+$ file2: fd --type f . | head -200
+kitty +kitten diff <file1> <file2>
+
+% kitty, themes, colorscheme
+# Browse and apply kitty color themes interactively
+kitty +kitten themes
+
+% kitty, grep, search, hyperlink
+# Run ripgrep with clickable hyperlinks in the output (requires kitty + shell integration)
+$ pattern:
+kitty +kitten hyperlinked-grep <pattern>
+
+% kitty, clipboard, copy
+# Copy stdin to the system clipboard via kitty (works even over SSH)
+echo "<text>" | kitty +kitten clipboard
+
+$ text: ---
+
+% kitty, remote, resize, font
+# Change the font size of the current kitty window at runtime (without editing config)
+$ size: ---
+kitty @ set-font-size <size>
+
+% kitty, remote, opacity
+# Set background opacity (0.0 = fully transparent, 1.0 = fully opaque)
+$ opacity: --- --map "awk '{if (\$1 >= 0 && \$1 <= 1) print \$1; else {print \"must be 0.0-1.0\"; exit 1}}'"
+kitty @ set-background-opacity <opacity>
+
+% kitty, remote, layout
+# Switch to a different window layout in the current tab
+$ layout: echo -e "fat\ngrid\nhorizontal\nvertical\nstack\nsplits"
+kitty @ goto-layout <layout>

@@ -1,0 +1,68 @@
+% pastel color
+<color> <colorsplural> <maybe_pipe> <value> <angle> <property><text>
+
+# display information about color, can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel complement <color> <maybe_pipe> 
+
+# Darken color by a specified amount (0.1 = 10% etc), can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel darken <value>  <color>  <maybe_pipe> 
+
+# Decrease color saturation by a specified amount (0.1 = 10% etc), can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel desaturate <value>  <color> <maybe_pipe> 
+
+# Convert a color to the given format, can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel format <color_format>  <color> <maybe_pipe> 
+
+
+# Generate a gradient from a sequence of colors, can be chained to othe pastel commands. Should take multiple colors as arguiments.
+#
+
+pastel gradient <colorsplural> <maybe_pipe> 
+
+
+# Create a gray tone from a given lightness, can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel gray <value> <color> <maybe_pipe> 
+
+
+# Lighten color by a specified amount, can be chained to othe pastel commands. Can take multiple colors as arguiments.
+
+pastel lighten <value> <color> <maybe_pipe> 
+
+
+# Mix two colors in the given colorspac
+p, can be chained to othe pastel commands. Can take multiple colors as arguiments.
+astel mix <colorsplural> <maybe_pipe> 
+
+
+# Print colored text using ANSI escape sequences (accepts multiple values/gradient in)
+pastel paint  <color> "<text>" 
+
+
+# Rotate the hue channel by the specified angle
+pastel rotate <angle> <color> <maybe_pipe> 
+
+# Set a color property to a specific value
+pastel set <property> <value> <color> <maybe_pipe> 
+
+
+# sort a list of colors by property
+pastel sort-by <property> <colorsplural>   <maybe_pipe> 
+
+# find readable text color for the given background color
+pastel textcolor <color> <maybe_pipe> 
+
+# Completely desaturate a color (preserving luminance)
+pastel to-gray <color> <maybe_pipe> 
+
+$ value: --- --map "awk '{if (\$1 >= 0 && \$1 <= 1) print \$1; else {print \"Error: Must be between 0 and 1\"; exit 1}}'"
+$ maybe_pipe: echo -e "No\nYes" --- --map "grep -q 'Yes' && echo '| grep ' || echo ''"
+$ color: --- --multi --map "tr -d '#'"
+$ colorsplural: --- --map "awk '{gsub(/#/, \"\"); if (NF >= 2) print; else {print \"Error: Requires at least 2 arguments\"; exit 1}}'"
+$ angle: --- --map "awk '{if (\$1 >= -360 && \$1 <= 360) print \$1; else {print \"Error: Angle must be between -360 and 360\"; exit 1}}'"
+$ color_format: echo -e "hex\nname\nrgb\nrgb-float\nhsl\nhsv\ncmyk\nlab\noklab\nlch\noklch\nluminance\nbrightness\nansi-8bit\nansi-24bit\nansi-8bit-value\nansi-8bit-escapecode\nansi-24bit-escapecode\nrgb-r\nrgb-g\nrgb-b\nhsl-hue\nhsl-saturation\nhsl-lightness\nhsv-hue\nhsv-saturation\nhsv-value\nlab-a\nlab-b\noklab-l\noklab-a\noklab-b\nlch-lightness\nlch-chroma\nlch-hue\noklch-lightness\noklch-chroma\noklch-hue"
+$ property: echo -e "lightness\nhue\nchroma\nlab-a\nlab-b\noklab-l\noklab-a\noklab-b\nred\ngreen\nblue\nhsl-hue\nhsl-saturation\nhsl-lightness\nalpha"

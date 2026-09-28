@@ -1,0 +1,29 @@
+% files, find, cleanup, disk, storage, destructive
+# [DESTRUCTIVE] Find files matching criteria, MOVE them to target directory, then purge empty dirs
+$ target: echo -e ".\n.."
+$ mindepth: echo -e "2\n1\n3\n4\n5\n6"
+$ maxdepth: echo -e "\n-maxdepth 2\n-maxdepth 3\n-maxdepth 4\n-maxdepth 5\n-maxdepth 6"
+$ type: echo -e "-type f\n-type l"
+$ name_filter: echo -e "\n-iname \"*.jpg\"\n-iname \"*.png\"\n-iname \"*.mp4\"\n-iname \"*.log\"\n-iname \"*.zip\"\n-iname \"*.tar.gz\"\n-not -iname \"*.pdf\"\n-not -iname \"*.tmp\"\n-not -iname \"*.db\""
+$ size_filter: echo -e "\n-size +100M\n-size +200M\n-size +50M\n-size +1G\n-size -10k"
+$ mtime_filter: echo -e "\n-mtime +180\n-mtime +365\n-mtime +30\n-mtime -7"
+
+find . -mindepth <mindepth> <maxdepth> <type> <name_filter> <size_filter> <mtime_filter> -exec mv --backup=numbered -t <target> {} + && find . -mindepth 1 -type d -empty -delete
+
+% files, find, copy, backup, storage
+# [NON-DESTRUCTIVE] Find files matching criteria, COPY them to target directory, then purge empty dirs
+$ target: echo -e ".\n.."
+$ mindepth: echo -e "2\n1\n3\n4\n5\n6"
+$ maxdepth: echo -e "\n-maxdepth 2\n-maxdepth 3\n-maxdepth 4\n-maxdepth 5\n-maxdepth 6"
+$ type: echo -e "-type f\n-type l"
+$ name_filter: echo -e "\n-iname \"*.jpg\"\n-iname \"*.png\"\n-iname \"*.mp4\"\n-iname \"*.log\"\n-iname \"*.zip\"\n-iname \"*.tar.gz\"\n-not -iname \"*.pdf\"\n-not -iname \"*.tmp\"\n-not -iname \"*.db\""
+$ size_filter: echo -e "\n-size +100M\n-size +200M\n-size +50M\n-size +1G\n-size -10k"
+$ mtime_filter: echo -e "\n-mtime +180\n-mtime +365\n-mtime +30\n-mtime -7"
+
+find . -mindepth <mindepth> <maxdepth> <type> <name_filter> <size_filter> <mtime_filter> -exec cp --backup=numbered -t <target> {} + && find . -mindepth 1 -type d -empty -delete
+
+% find, cleanup, empty, directories, destructive
+# [DESTRUCTIVE] Delete empty directories recursively
+$ dir: echo -e ".\n..\n~/Downloads\n~/Documents\n/tmp"
+
+find <dir> -type d -empty -delete

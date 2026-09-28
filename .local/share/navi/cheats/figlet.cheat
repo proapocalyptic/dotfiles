@@ -1,0 +1,18 @@
+% figlet 
+% toilet, ascii, banner, figlet, text
+
+# Render text as ASCII art with toilet (FIGlet-compatible)
+# Fonts are pulled from /usr/share/figlet/ — override with -d if needed
+# All options except font and text are optional — default is blank, mash Enter to skip
+# mode: -s default · -S force smushing · -k kerning · -W full width · -o overlap
+# filter: gay, metal, flip, flop, 180, left, right, border, center, crop
+# format: ansi, utf8, html, svg, irc, ps, tga, troff, caca
+$ font: ls /usr/share/figlet/ | sed 's/\.[^.]*$//' | sort -u | grep -v -E '^(README|Examples|Filter)$'
+$ mode: echo -e "\n-s\n-S\n-k\n-W\n-o"
+$ filter: echo -e "\n-F gay\n-F metal\n-F flip\n-F flop\n-F 180\n-F left\n-F right\n-F border\n-F center\n-F crop"
+$ format: echo -e "\n-E ansi\n-E utf8\n-E html\n-E svg\n-E irc\n-E ps\n-E tga\n-E troff\n-E caca"
+$ width: echo -e "\n-w 80\n-w 100\n-w 120\n-w 160\n-w 200"
+$ center: echo -e "\n-c"
+$ text: ---
+
+toilet -f <font> <mode><filter><format><width><center> "<text>"

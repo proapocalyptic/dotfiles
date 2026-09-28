@@ -1,0 +1,4 @@
+% rlone
+
+# Mount a an s3 bucket
+rclone mount <s3_target>:<s3_bucket> <mount_dir>  --vfs-cache-mode full  --vfs-cache-max-age 24h   --daemon
