@@ -5,7 +5,7 @@ printf "   Use \033[1;32m!task-block <id> \"Description\" ...\033[0m to create a
 printf "   that blocks an existing task and inherits its project.\n"
 printf "\033[1;36m===================================================================\033[0m\n\n"
 
-** For "DUE TOMORROW EOD" use ==> due:tomorrow+17h
+printf '   For "DUE TOMORROW EOD" use ==> due:tomorrow+17h\n'
 
 kitten icat ~/.config/task/tasktime.png
 
