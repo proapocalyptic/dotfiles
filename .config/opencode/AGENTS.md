@@ -1,24 +1,13 @@
 # Rules
 
 - Never create, modify, or close GitHub issues or pull requests without explicit user instruction. Read-only GitHub operations (search, list, view) are always fine.
+- Refer to the user as "they/them" (and "they" in the possessive/pronoun forms: them, their, theirs). Never use "he/him/his" or "she/her/hers" for the user, in any output, documentation, commit messages, code comments, or generated files. This applies to internal reasoning as well: do not use gendered pronouns for the user anywhere, including chain-of-thought, even informally.
 - If a command requires sudo, just say so and present the command. Do not waste tokens trying to invent a sudoless workaround. The user will run sudo commands themselves if they make sense.
 - Stick to XDG directory conventions when possible (e.g., `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_HOME`, `$XDG_CACHE_HOME`). Prefer environment variables over hardcoded paths like `~/.config`.
 
-# Filesystem map
+# Local filesystem discovery
 
-There is a prebuilt index of this machine at `~/.local/share/opencode/fsmap/index.db`, queried through the `fsmap` tool. **Prefer it over `ls`, `find`, `du`, `tree` and friends for discovery** — it is orders of magnitude cheaper and already knows what is bulk, what is vendored, and what is dormant. A generated orientation digest lives at `~/.config/opencode/map/overview.md` and is the right starting point for "what is on this machine?".
-
-- Actions: `where <glob>` (role-filterable), `what <path>`, `find <terms>`, `repos`, `scripts`, `changed [days]`, `stale [days]`, `refresh`, `note <path> <text>`.
-- Three tiers of trust, do not blur them:
-  - **Shape is authoritative** — directory layout, file counts, which paths exist, git remote/HEAD.
-  - **Content is a lead** — the `description` fields are heuristics scraped from file headers and command usage. Verify before acting on one.
-  - **Live state is never cached** — which file is actually loaded, current HEAD, running processes, whether a daemon is up. Always read that fresh.
-- `role=stale` means untouched for 90+ days. It is *evidence of disuse, not proof*: write-once configs of live apps land there too. Never propose deleting anything on the strength of `stale` alone.
-- `role=artifact` means build/vendor (`node_modules`, `target`, `dist`, `.git`); `role=noise` means bulk media you should not search; `role=unindexed` means present but deliberately not walked.
-- A glob is matched as a **substring** (`hypr*` finds anything containing `hypr`), because indexed paths are absolute and an anchored pattern would never match.
-- Record durable facts about a path with `fsmap note <path> <text>`. It goes to a **pending** queue, not the durable map. Only the user promotes it, so never state a queued note as established fact.
-
-Rebuild with `fsmap refresh` (or `fsmap-index.py build`) after large filesystem changes. A systemd timer reindexes daily at 04:17.
+For local filesystem discovery—finding or locating files, directories, projects, scripts, or configuration, or answering what exists on this machine—load and follow the `filesystem-map` skill before using filesystem tools. For a known, explicitly provided path, access it directly.
 
 # Working style
 
@@ -32,3 +21,16 @@ Rebuild with `fsmap refresh` (or `fsmap-index.py build`) after large filesystem 
 # Per-agent files
 
 Check the `agents/` subdirectory for per-agent instructions before making changes to this global file. Agent-specific conventions go there rather than here.
+
+<!-- context7 -->
+Use Context7 MCP to fetch current documentation whenever the user asks about a library, framework, SDK, API, CLI tool, or cloud service — even well-known ones like React, Next.js, Prisma, Express, Tailwind, Django, or Spring Boot. This includes API syntax, configuration, version migration, library-specific debugging, setup instructions, and CLI tool usage. Use even when you think you know the answer — your training data may not reflect recent changes. Prefer this over web search for library docs.
+
+Do not use for: refactoring, writing scripts from scratch, debugging business logic, code review, or general programming concepts.
+
+## Steps
+
+1. Always start with `resolve-library-id` using the library name and what to look up in the library's documentation, unless the user provides an exact library ID in `/org/project` format
+2. Pick the best match (ID format: `/org/project`) by: exact name match, description relevance, code snippet count, source reputation (High/Medium preferred), and benchmark score (higher is better). If results don't look right, try alternate names or queries (e.g., "next.js" not "nextjs", or rephrase the question). Use version-specific IDs when the user mentions a version
+3. `query-docs` with the selected library ID and what to look up in the library's documentation (not single words), scoped to a single concept. If the question spans multiple distinct concepts (e.g. routing and auth and caching), make a separate `query-docs` call per concept with the same library ID, unless the question is about how the concepts interact — combined queries dilute ranking and return shallow results for each topic
+4. Answer using the fetched docs
+<!-- context7 -->
