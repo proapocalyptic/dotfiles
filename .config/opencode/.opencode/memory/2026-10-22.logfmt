@@ -1,0 +1,1 @@
+ts=2026-10-22T22:31:17.171Z type=decision scope=opencode-config content="Distro-check canary in AGENTS.md softened 2026-10-22 per Alex's instruction: when the distro is already known from context, proceed silently; when unknown, briefly alert Alex and continue the task instead of halting. It remains an instruction-loading signal, not a workflow gate." tags=agents-md,canary,distro

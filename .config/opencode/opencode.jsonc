@@ -1,8 +1,16 @@
 {
+  // Native OpenCode V2 configuration. The V1 file is preserved beside this
+  // staging copy and in backup/config/ before the finalizer swaps it in.
   "$schema": "https://opencode.ai/config.json",
-  "lsp": true,
-  "autoupdate": "notify",
-  "instructions": ["AGENTS.md"],
+  "update": "notify",
+
+  // Global AGENTS.md is discovered automatically in V2. Agents.local.md is
+  // listed explicitly because it is a global overlay outside the workspace;
+  // relative paths here would be globbed upward from the session directory.
+  "instructions": [
+    "~/.config/opencode/Agents.local.md"
+  ],
+
   "references": {
     "filesystem-map": {
       "path": "~/.config/opencode/map",
@@ -37,27 +45,132 @@
       "description": "Navi cheatsheets — use when reading or writing navi .cheat files"
     }
   },
-  "mcp": {
-    "github": {
-    "type": "remote",
-    "url": "https://api.githubcopilot.com/mcp/",
-    "enabled": true,
-    "oauth": false,
-    "headers": {
-    "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
-  }
-}  },
-  "permission": {
-    "external_directory": {
-      "~/.config/kitty/**": "allow",
-      "~/.config/waybar/**": "allow",
-      "~/.config/hypr/**": "allow",
-      "~/.dotfiles/**": "allow",
-      "~/src/**": "allow",
-      "~/.local/bin/**": "allow",
-      "~/.config/opencode/map/**": "allow",
-      "~/.local/share/opencode/fsmap/**": "allow",
-      "*": "ask"
+
+  // V2 uses an array of package entries. simple-memory 2.0.0 exports both the
+  // legacy server() hook for V1 and the V2 setup() registration, and keeps the
+  // same logfmt storage and tool names.
+  "plugins": [
+    {
+      "package": "@knikolov/opencode-plugin-simple-memory@2.0.0",
+      "options": {
+        "autoLoad": true,
+        "autoSave": true
+      }
     }
+  ],
+
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "disabled": true,
+        // Code Mode is V2's default; omitting `codemode` keeps this server's
+        // ~46 tools off the native tool list and reachable via `execute`
+        // (tools.github.*). Context7 below stays direct because it is small.
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+        }
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "disabled": false,
+        "codemode": false,
+        // Context7 authenticates with an API-key header, not OAuth.
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:CTX7_API_KEY}"
+        }
+      },
+      "home-assistant": {
+        "type": "remote",
+        "url": "https://ha.eephonepoem.com/api/mcp"
+      }
+    }
+  },
+
+  // V2 evaluates permissions in order and the last match wins. The broad
+  // external-directory ask restores V1's ask-by-default boundary; the specific
+  // allows follow it. `*` in V2 matches `/`, so `/*` is the canonical
+  // directory-boundary suffix, not `/**`.
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      // Scratch space, allowed without prompting. `*` matches `/` in V2, so a
+      // `/*` suffix covers every nested path below the directory. These also
+      // cover shell: its external cwd and scanner-inferred directories are
+      // checked against external_directory before the shell rules run.
+      "action": "external_directory",
+      "resource": "/tmp/*",
+      "effect": "allow"
+    },
+    {
+      // Kept separate from /tmp because /var/tmp survives reboots.
+      "action": "external_directory",
+      "resource": "/var/tmp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/kitty/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/waybar/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/hypr/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.dotfiles/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/src/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.local/bin/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/opencode/map/*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.local/share/opencode/fsmap/*",
+      "effect": "allow"
+    },
+    {
+      // Code Mode is enabled deliberately. MCP servers above stay on the
+      // native tool list via their own `codemode: false`; execute only adds
+      // the JS runtime, the opencode/worktree namespaces, and plugin tools
+      // that default to Code Mode (currently the simple-memory tools).
+      // The `browser` catalog remains blocked by the built-in browser deny.
+      "action": "execute",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ],
+
+  // V2 disables todo tools unless this is enabled; the agent workflow relies
+  // on todowrite/todoread.
+  "experimental": {
+    "todo": true
   }
 }

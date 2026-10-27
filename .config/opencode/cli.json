@@ -1,0 +1,15 @@
+{
+  // V1 preferences mapped to the supported V2 CLI settings. V2 rejects
+  // unknown keys, so V1-only settings (timestamps, tool-detail visibility,
+  // assistant metadata, generic tool output) are intentionally omitted.
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "animations": true,
+  "session": {
+    "thinking": "show",
+    "scrollbar": false,
+    "sidebar": "auto"
+  },
+  "diffs": {
+    "wrap": "word"
+  }
+}

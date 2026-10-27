@@ -257,13 +257,21 @@ def cmd_review(c, _):
                 ans = input("  promote / reject / skip / quit? ").strip().lower()
             except (EOFError, KeyboardInterrupt):
                 print("\nstopping — nothing further changed")
-                break
+                print(f"promoted {promoted}, rejected {rejected}, "
+                      f"{len(rows) - promoted - rejected} left pending")
+                return
             if ans in ("p", "promote"):
                 cmd_promote(c, str(r["id"]))
                 promoted += 1
                 break
             if ans in ("r", "reject"):
-                why = input("  reason (why is this wrong?)? ").strip()
+                try:
+                    why = input("  reason (why is this wrong?)? ").strip()
+                except (EOFError, KeyboardInterrupt):
+                    print("\nstopping — nothing further changed")
+                    print(f"promoted {promoted}, rejected {rejected}, "
+                          f"{len(rows) - promoted - rejected} left pending")
+                    return
                 # The reason is what stops the same bad claim being proposed
                 # again in a later session, so default it to something honest
                 # rather than a bare timestamp.

@@ -1,13 +1,19 @@
+# Distro check (canary)
+
+- At the very start of every conversation, check whether you already know which Linux distribution this machine runs, using only information already present in your context. Do not run commands or read files to determine it.
+- If you know it, proceed normally without mentioning it. If you do not, briefly tell the user that you do not know the distro, then continue with the task; do not guess and do not stall.
+
 # Rules
 
-- Never create, modify, or close GitHub issues or pull requests without explicit user instruction. Read-only GitHub operations (search, list, view) are always fine.
 - Refer to the user as "they/them" (and "they" in the possessive/pronoun forms: them, their, theirs). Never use "he/him/his" or "she/her/hers" for the user, in any output, documentation, commit messages, code comments, or generated files. This applies to internal reasoning as well: do not use gendered pronouns for the user anywhere, including chain-of-thought, even informally.
 - If a command requires sudo, just say so and present the command. Do not waste tokens trying to invent a sudoless workaround. The user will run sudo commands themselves if they make sense.
 - Stick to XDG directory conventions when possible (e.g., `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_HOME`, `$XDG_CACHE_HOME`). Prefer environment variables over hardcoded paths like `~/.config`.
+- Never create, modify, or close GitHub issues or pull requests without explicit user instruction. Read-only GitHub operations (search, list, view) are always fine.
+- Re-read any of the files containing model instructions in /home/alex/.config/opencode/ at regular intervals to remain aligned with instructions, but not so often as to meaningfully disrupt active tasks.
 
 # Local filesystem discovery
 
-For local filesystem discovery—finding or locating files, directories, projects, scripts, or configuration, or answering what exists on this machine—load and follow the `filesystem-map` skill before using filesystem tools. For a known, explicitly provided path, access it directly.
+For local filesystem discovery—finding or locating files, directories, projects, scripts, or configuration, or answering what exists on this machine—load and follow the `filesystem-map` skill before using filesystem tools. For a known, explicitly provided path, access it directly. Track your use of the filesystem-map and propose potential improvements.
 
 # Working style
 

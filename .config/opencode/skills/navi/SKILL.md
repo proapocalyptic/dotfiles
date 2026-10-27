@@ -1,10 +1,10 @@
 ---
+name: navi
 description: >
   Navi interactive cheatsheet expert — use when reading or writing navi `.cheat`
   files, or when answering questions about navi cheat syntax: tags, variables,
   flags, selectable choices, the 4-backslash escaping rule, extending and
   multiline snippets. Covers the cheatsheets in ~/.local/share/navi/cheats.
-mode: subagent
 ---
 
 # Navi cheat file syntax
@@ -202,6 +202,31 @@ A `.cheat` file can contain multiple `% tag` sections. Each section is a separat
 
 Use the `#` description line for usage hints, especially when a cheat has variables that are mutually exclusive or have other constraints. This is the first thing the user sees when browsing cheats.
 
+### Pattern: consolidate combinable cheats into one with blank-first optional variables
+
+When multiple cheats for the same tool differ only by which optional flags they pass (e.g. toilet with/without `-F filter`, `-E format`, `-w width`, `-c center`), merge them into a single cheat section. Make every optional variable blank-first so the user can mash Enter for the basic command, then pick only the options they need:
+
+```bash
+% toilet, ascii, banner, figlet, text
+# Render text as ASCII art with toilet (FIGlet-compatible)
+# All options except font and text are optional — default is blank, mash Enter to skip
+$ font: ls /usr/share/figlet/ | sed 's/\.[^.]*$//' | sort -u | grep -v -E '^(README|Examples|Filter)$'
+$ mode: echo -e "\n-s\n-S\n-k\n-W\n-o"
+$ filter: echo -e "\n-F gay\n-F metal\n-F flip\n-F flop\n-F 180\n-F left\n-F right\n-F border\n-F center\n-F crop"
+$ format: echo -e "\n-E ansi\n-E utf8\n-E html\n-E svg\n-E irc\n-E ps\n-E tga\n-E troff\n-E caca"
+$ width: echo -e "\n-w 80\n-w 100\n-w 120\n-w 160\n-w 200"
+$ center: echo -e "\n-c"
+$ text: ---
+
+toilet -f <font> <mode><filter><format><width><center> "<text>"
+```
+
+- Each optional variable's first choice is blank (`echo -e "\n..."`), so selecting it inserts nothing
+- Non-blank choices include the full flag+value pair (e.g. `-F gay`, `-w 120`) so they slot directly into the command template
+- Required variables (font, text) are NOT blank-first — they have no empty default
+- This applies whenever options are combinable (not mutually exclusive). If choosing one option precludes another, keep them as separate cheat sections instead
+- Consolidation reduces navi search results and lets the user build up a command incrementally in one interaction
+
 ## Conventions
 
 When adding optional arguments as selectable choices in a navi cheat, the default (first) option should be blank. This lets the user mash Enter to get a working command with no extra flags. For example, `maxdepth` and `name_filter` should default to blank — you add them only when needed.
@@ -210,4 +235,4 @@ Don't make the default blank for arguments that are required for the command to 
 
 ## Agent behavior
 
-If you discover something about navi that would be useful to add to this agent file for future sessions, wait until the user indicates they're satisfied with the cheats designed so far (a simple "looks good", "great", etc. is enough — the signal doesn't need to be strong), then mention the suggestion and ask if they'd like it added. This is lower priority than actually writing cheats.
+If you discover something about navi that would be useful to add to this skill file for future sessions, wait until the user indicates they're satisfied with the cheats designed so far (a simple "looks good", "great", etc. is enough — the signal doesn't need to be strong), then mention the suggestion and ask if they'd like it added. This is lower priority than actually writing cheats.

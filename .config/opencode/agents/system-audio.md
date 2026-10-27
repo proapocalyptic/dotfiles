@@ -1,4 +1,5 @@
 ---
+mode: subagent
 description: >
   System audio troubleshooting for this HP laptop — use when diagnosing
   distorted sound, missing devices, volume problems, or speaker/amp issues.
@@ -71,10 +72,21 @@ Kernel log (via `journalctl -k`) shows amp binding on boot. Key fields:
 CS35L41 Bound - SSID: 103C8C71, BST: 1, VSPK: <0|1>, CH: <L|R>, FW EN: 1, SPKID: -19
 ```
 
-- `BST: 1` = boost enabled (both should be 1)
-- `VSPK` = voltage booster status (asymmetry between L/R can indicate a hardware fault)
-- `SPKID: -19` = speaker ID detection failed (uses fallback tuning — this is normal for this model)
+- `BST: 1` = `hw_cfg.bst_type`, the boost *type* enum (`CS35L41_EXT_BOOST` = 1), not a
+  boolean "boost on". It is read from the DSDT/ACPI config, so it is a static hardware
+  property, not a runtime measurement.
+- `VSPK` = **NOT a health signal.** Per `sound/hda/codecs/side-codecs/cs35l41_hda.c` the
+  log argument is literally `hw_cfg.gpio1.func == CS35l41_VSPK_SWITCH` — a boolean meaning
+  "is GPIO1 assigned to the VSPK speaker-enable function?". It says nothing about measured
+  boost voltage, and L/R asymmetry here only means the two amps' GPIO1 are wired differently
+  in ACPI. **Do not treat VSPK asymmetry as a hardware fault.** (An earlier version of this
+  file claimed otherwise — that was wrong.) Verified 2026-09-30 against kernel source.
+- `SPKID: -19` = speaker ID detection failed (uses fallback tuning — this is normal for this
+  model; a known-good yoga-slim7-carbon logs the same `-19`)
 - `Gain: 17` = DSP gain setting
+
+The only genuine amp fault indicator is `R0/L0 Forced Mute Status`
+(`amixer -c 1 cget numid=3` and `numid=6`) — `off` means healthy.
 
 ALSA controls for the amps:
 - `R0/L0 DSP1 Firmware Load` — toggle to reload DSP firmware
@@ -88,7 +100,7 @@ Firmware files are built into the kernel (not from firmware-cirrus package):
 
 ## PipeWire / WirePlumber stack
 
-- PipeWire 1.6.7 with WirePlumber 0.5.x
+- PipeWire 1.6.9 with WirePlumber 0.5.17 (as of 2026-09-30)
 - No user PipeWire or WirePlumber config (all defaults)
 - PulseAudio compatibility layer via `pipewire-pulse`
 - Default sink: `alsa_output.pci-0000_c3_00.6.analog-stereo`
@@ -119,7 +131,7 @@ pactl set-card-profile alsa_card.pci-0000_c3_00.6 output:analog-stereo+input:ana
 
 ### Troubleshooting decision tree
 
-1. **Distortion on speakers only, headphones fine?** → CS35L41 amp or speaker hardware issue. Check kernel log for VSPK asymmetry. Test at increasing volumes to find threshold. If threshold is very low, speakers are damaged.
+1. **Distortion on speakers only, headphones fine?** → CS35L41 amp or speaker hardware issue. Check `R0/L0 Forced Mute Status` (numid=3 / numid=6) — NOT VSPK. Test at increasing volumes to find the distortion threshold. If the threshold is very low, the speakers are damaged.
 
 2. **Distortion on both speakers and headphones?** → Signal chain issue. Check ALSA Master/PCM levels, PipeWire volume, sample rate.
 

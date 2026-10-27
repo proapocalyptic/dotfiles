@@ -64,6 +64,10 @@ ROOTS = [
     HOME / "Obsidian",
     HOME / ".config",
     HOME / ".local/bin",
+    # Hand-written navi cheatsheets. Not under ~/.config because the cheats
+    # predate a config migration and navi reads them from here; the directory
+    # also carries .opencode/memory, which is why it is worth indexing whole.
+    HOME / ".local/share/navi",
 ]
 
 STALE_DAYS = 90
@@ -358,6 +362,7 @@ CREATE TABLE IF NOT EXISTS descriptions(
   summary TEXT,
   source TEXT
 );
+-- TODO: `find` currently uses LIKE, not MATCH; reassess whether FTS5 is needed.
 CREATE VIRTUAL TABLE IF NOT EXISTS descriptions_fts
   USING fts5(summary, content='descriptions');
 
@@ -525,6 +530,16 @@ class Builder:
             self.emit(here, label, here.parent, rel_depth, True, dir_size,
                       dir_mtime, "signal", 1 if is_repo else 0, g_remote, g_head)
             counts["signal"] += 1
+
+            # A standalone Git directory or bare repo (including ~/.dotfiles,
+            # whose gitdir is the curated root and whose worktree is $HOME) has
+            # no source files to walk here. Keep its summary row, but do not
+            # index objects, refs, hooks, and other Git administration data as
+            # user content. A normal worktree has a .git file or directory and
+            # is still walked; its .git directory is pruned below as an artifact.
+            if is_repo and not (here / ".git").exists():
+                dirnames[:] = []
+                continue
 
             # Prune: record one row, do not descend.
             keep = []
@@ -758,19 +773,19 @@ def cmd_check():
     con = connect()
     failures = []
 
-    missing = con.execute(
-        "SELECT COUNT(*) FROM paths WHERE role='signal' AND is_dir=0"
-    ).fetchone()[0]
+    checked = 0
     gone = 0
-    for (p,) in con.execute(
-            "SELECT path FROM paths WHERE role='signal' AND is_dir=0 LIMIT 4000"
-    ):
-        # lexists, not exists: 8 of the 40 scripts in ~/.local/bin are
-        # symlinks, and exists() follows them to a missing target.
+    missing_examples = []
+    for (p,) in con.execute("SELECT path FROM paths"):
+        checked += 1
+        # lexists, not exists: an indexed symlink is present even if its target
+        # is missing, so following it would incorrectly call the row stale.
         if not os.path.lexists(p):
             gone += 1
+            if len(missing_examples) < 5:
+                missing_examples.append(p)
     if gone:
-        failures.append(f"{gone}/4000 sampled signal files do not exist (index stale)")
+        failures.append(f"{gone}/{checked} indexed paths do not exist (index stale)")
 
     leak = con.execute(
         "SELECT COUNT(*) FROM paths WHERE path LIKE '%/.git/%' AND role='signal'"
@@ -783,7 +798,9 @@ def cmd_check():
         failures.append(f"pending queue over cap: {pending} > 8")
 
     no_notes_lost = con.execute("SELECT COUNT(*) FROM notes").fetchone()[0]
-    print(f"  signal files sampled : 4000 ({gone} missing)")
+    print(f"  indexed paths checked: {checked} ({gone} missing)")
+    for p in missing_examples:
+        print(f"    missing: {p}")
     print(f"  .git leakage         : {leak}")
     print(f"  pending notes        : {pending} (cap 8)")
     print(f"  durable notes        : {no_notes_lost}")
@@ -868,6 +885,7 @@ ROOT_BLURBS = {
     str(HOME / "Obsidian"): "Obsidian vault: flat, date-stamped notes, syncthing",
     str(HOME / ".config"): "all app config; check role=stale before trusting a dir",
     str(HOME / ".local/bin"): "personal scripts on PATH; descriptions may be thin",
+    str(HOME / ".local/share/navi"): "navi .cheat files (hand-written; small, read them whole)",
 }
 
 

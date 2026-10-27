@@ -1,6 +1,11 @@
 node_modules
 bun.lock
 
+#Any sensitive instructions to keep off public repo go in Personal.md
+Personal.md 
+
+
+
 # Python bytecode from the fsmap helper scripts.
 __pycache__/
 
