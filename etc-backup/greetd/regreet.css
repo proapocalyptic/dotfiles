@@ -1,0 +1,67 @@
+* {
+	font-family: IBM Plex Mono;
+	color: #ebdbb2;
+	border-radius: 0px;
+}
+
+button.combo {
+	background: #3C0D36ee
+}
+
+.background {
+	border: 1px solid #1D071E;
+	border-radius: 0px;
+	background: rgba(38, 22, 36, 0.4);
+}
+
+frame.background {
+	padding: 1px;
+	background: rgba(38, 22, 36, 0.4);
+	box-shadow: -65px 10px 2px 50px rgba(110, 30, 112, 0.4),
+		135px 46px 2px 50px rgba(58, 15, 59, 0.53),
+		25px -50px 15px 50px rgba(110, 30, 112, 0.4);
+}
+
+.horizontal {
+	background-color: rgba(38, 22, 36, 0.4);
+}
+
+grid {
+	padding: 16px;
+}
+
+.text-button {
+	border-radius: 0px;
+	padding: 1px;
+	background: rgba(46, 26, 42, 0.6);
+	border: 1px solid rgba(207, 152, 193, 0.3);
+	padding: 5px 10px;
+	box-shadow: 15px 30px 15px 12px rgba(74, 21, 75, 0.4),
+		-20px -200px 3px 30px rgba(58, 15, 59, 0.33),
+		-120px 2px 50px 1px rgba(60, 13, 54, 0.67),
+		-710px 14px 9px 120px rgba(60, 13, 54, 0.67);
+}
+
+.image-button,
+.text-button {
+	background: rgba(110, 30, 112, 0.67);
+}
+
+.text-button.destructive-action {
+	background: #4A154Baa;
+	margin: 0px 25px 10px 25px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-left: 5px;
+	padding-right: 5px;
+	box-shadow: 0px 8px 4px 38px rgba(58, 15, 59, 0.4);
+}
+
+box.bottom {
+	border-top: 1px solid rgba(212, 164, 34, 0.4);
+	border-bottom: 3px solid rgba(212, 164, 34, 0.4);
+}
+
+.vertical.bottom {
+	background: #261624;
+}
