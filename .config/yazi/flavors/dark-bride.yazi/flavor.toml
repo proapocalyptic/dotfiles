@@ -1,0 +1,195 @@
+# Dark Bride for Yazi
+# Ported from ~/.config/kitty/themes/dark-bride.conf
+# Author: apathyrecharge — GPLv3
+#
+# Colors are drawn only from the kitty palette:
+#   bg #1a0e16   fg #ebdbb2   selection #2e1a2a   dim #6b4a66
+#   red #e63060  deepcrimson #c42040
+#   teal #3d8c8c brown #b07050
+#   gold #c99a20 brightgold #D4A422
+#   purple #94469b brightpurple #9a3ea0
+#   pink #cb6fa1 brightyellow #F5C542
+#   amber #fea001 deeppurple #7a2080
+#   lightpink #cf98c1
+
+[mgr]
+# Current directory path — amber, bold for hierarchy
+cwd = { fg = "#fea001", bold = true }
+
+# Search
+find_keyword  = { fg = "#F5C542", bold = true, italic = true, underline = true }
+find_position = { fg = "#cb6fa1", bg = "reset", bold = true, italic = true }
+
+# Symlink targets read as secondary information
+symlink_target = { fg = "#3d8c8c", italic = true }
+
+# Markers use solid blocks of the theme's signal colors
+marker_copied   = { fg = "#3d8c8c", bg = "#3d8c8c" }
+marker_cut      = { fg = "#e63060", bg = "#e63060" }
+marker_marked   = { fg = "#9a3ea0", bg = "#9a3ea0" }
+marker_selected = { fg = "#D4A422", bg = "#D4A422" }
+marker_symbol   = "│"
+
+# Counters invert the marker colors for legibility
+count_copied   = { fg = "#1c0a20", bg = "#3d8c8c" }
+count_cut      = { fg = "#1a0e16", bg = "#e63060" }
+count_selected = { fg = "#1c0a20", bg = "#D4A422" }
+
+# Borders are the dimmed plum, not body-text gold
+border_symbol = "│"
+border_style  = { fg = "#6b4a66" }
+
+# Syntax highlighting comes from this flavor's tmtheme.xml
+syntect_theme = ""
+
+
+[tabs]
+active   = { fg = "#ebdbb2", bg = "#94469b", bold = true }
+inactive = { fg = "#cf98c1", bg = "#2e1a2a" }
+
+
+[mode]
+# Normal mode: slack-purple badge
+normal_main = { fg = "#ebdbb2", bg = "#94469b", bold = true }
+normal_alt  = { fg = "#94469b", bg = "#2e1a2a" }
+
+# Select mode: crimson
+select_main = { fg = "#1a0e16", bg = "#e63060", bold = true }
+select_alt  = { fg = "#e63060", bg = "#2e1a2a" }
+
+# Unset mode: amber warning
+unset_main = { fg = "#1a0e16", bg = "#fea001", bold = true }
+unset_alt  = { fg = "#fea001", bg = "#2e1a2a" }
+
+
+[indicator]
+# Keep the stock reversed-video cursor; it inherits the entry's own color
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+
+
+[status]
+overall = {}
+
+# Permissions — each bit gets a distinct jewel tone
+perm_sep   = { fg = "#6b4a66" }
+perm_type  = { fg = "#3d8c8c" }
+perm_read  = { fg = "#D4A422" }
+perm_write = { fg = "#e63060" }
+perm_exec  = { fg = "#9a3ea0" }
+
+# Progress bar
+progress_label  = { bold = true }
+progress_normal = { fg = "#3d8c8c", bg = "#1c0a20" }
+progress_error  = { fg = "#1a0e16", bg = "#e63060" }
+
+
+[which]
+border          = { fg = "#94469b" }
+cols            = 3
+mask            = {}
+cand            = { fg = "#cf98c1" }
+rest            = { fg = "#6b4a66" }
+desc            = { fg = "#cb6fa1" }
+separator_style = { fg = "#6b4a66" }
+
+
+[confirm]
+border  = { fg = "#94469b" }
+title   = { fg = "#D4A422", bold = true }
+body    = {}
+list    = {}
+btn_yes = { fg = "#1a0e16", bg = "#3d8c8c", bold = true }
+btn_no  = { fg = "#cf98c1" }
+
+
+[spot]
+border   = { fg = "#94469b" }
+title    = { fg = "#D4A422", bold = true }
+tbl_col  = { fg = "#94469b" }
+tbl_cell = { fg = "#D4A422", reversed = true }
+
+
+[notify]
+title_info  = { fg = "#3d8c8c", bold = true }
+title_warn  = { fg = "#D4A422", bold = true }
+title_error = { fg = "#e63060", bold = true }
+
+
+[pick]
+border   = { fg = "#94469b" }
+active   = { fg = "#cb6fa1", bold = true }
+inactive = { fg = "#cf98c1" }
+
+
+[input]
+border   = { fg = "#94469b" }
+title    = { fg = "#D4A422", bold = true }
+value    = { fg = "#ebdbb2" }
+selected = { reversed = true }
+
+
+[cmp]
+border   = { fg = "#94469b" }
+active   = { fg = "#1a0e16", bg = "#D4A422", bold = true }
+inactive = { fg = "#cf98c1" }
+
+
+[tasks]
+border  = { fg = "#94469b" }
+title   = { fg = "#D4A422", bold = true }
+hovered = { fg = "#cb6fa1", bold = true }
+
+
+[help]
+border  = { fg = "#94469b" }
+chord   = { fg = "#fea001" }
+action  = { fg = "#ebdbb2" }
+hovered = { fg = "#1a0e16", bg = "#94469b", bold = true }
+
+
+[filetype]
+rules = [
+	# Image — gold
+	{ mime = "**/image/*", fg = "#D4A422" },
+	# Audio and video — pink
+	{ mime = "**/{audio,video}/*", fg = "#cb6fa1" },
+	# Archives — crimson
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e63060" },
+	# Documents — amber
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#fea001" },
+	# Unavailable virtual files — dimmed plum
+	{ mime = "vfs/{absent,stale}", fg = "#6b4a66" },
+	# Broken links — red block
+	{ url = "*", is = "orphan", fg = "#1a0e16", bg = "#e63060" },
+	# Executables — teal
+	{ url = "*", is = "exec", fg = "#3d8c8c" },
+	# Dummy entries — red block
+	{ url = "*", is = "dummy", bg = "#e63060" },
+	{ url = "*/", is = "dummy", bg = "#e63060" },
+	# Directories — slack purple fallback
+	{ url = "*/", fg = "#94469b" },
+]
+
+
+[icon]
+# Only the fallback conditions are overridden so default file/extension
+# icons keep their upstream glyphs while matching the Bride palette.
+conds = [
+	# Special files
+	{ if = "orphan", text = "\uF127", fg = "#e63060" },
+	{ if = "link", text = "\uF481", fg = "#cf98c1" },
+	{ if = "block", text = "\uF0C9", fg = "#D4A422" },
+	{ if = "char", text = "\uF1C0", fg = "#D4A422" },
+	{ if = "fifo", text = "\uF1D1", fg = "#D4A422" },
+	{ if = "sock", text = "\uF1E4", fg = "#D4A422" },
+	{ if = "sticky", text = "\uF08D", fg = "#D4A422" },
+	{ if = "dummy", text = "\uF057", fg = "#e63060" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "\uE5FE", fg = "#cb6fa1" },
+	{ if = "dir", text = "\uE5FF", fg = "#94469b" },
+	{ if = "exec", text = "\uF489", fg = "#3d8c8c" },
+	{ if = "!dir", text = "\uF15B", fg = "#cf98c1" },
+]

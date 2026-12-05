@@ -1,0 +1,62 @@
+[[plugin.deps]]
+use = "Ape/smart-enter"
+rev = "1c835cc"
+hash = "d6d6fa001c2cda9dda6eb5bc6beb96b7"
+
+[[plugin.deps]]
+use = "boydaihungst/mediainfo"
+rev = "f6e4760"
+hash = "45f41d67cf4a0b0943c590a9dfd67b85"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "190f2db"
+hash = "17ebde15c4349f90aedbc45984b98db2"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:toggle-pane"
+rev = "190f2db"
+hash = "5b2fbef7d1513ce38ff72623a071a5e"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:compress"
+rev = "190f2db"
+hash = "e360c7d4f40ecd5d4926dd8f5bca4774"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:term-cwd"
+rev = "190f2db"
+hash = "ea4d7108bc2c02738ab652064095905f"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-filter"
+rev = "190f2db"
+hash = "d6f7351ea25a43c9b5f4315fa1e23935"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:zoom"
+rev = "190f2db"
+hash = "558bbb58e3dd36d488280a8f10e7b904"
+
+[[plugin.deps]]
+use = "wylie102/duckdb"
+rev = "3f8c863"
+hash = "87b9233a74325e95011670ed20bbd0d4"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:mime-ext"
+rev = "190f2db"
+hash = "b9b3ba0d1e0067fa0b729db184b85fdd"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:jump-to-char"
+rev = "190f2db"
+hash = "7a4b4237223aaa94e589d1c01a23542a"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:piper"
+rev = "97fc4fe"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
+
+[flavor]
+deps = []

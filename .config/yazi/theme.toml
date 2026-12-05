@@ -1,0 +1,11 @@
+# Yazi follows the terminal's light/dark mode, so each mode loads the
+# flavor matching its Kitty counterpart:
+#   dark  → dark-bride.conf
+#   light → ink-on-paper.conf
+#
+# Both flavors live in ~/.config/yazi/flavors/<name>.yazi/.
+# Any style added below this table would override the active flavor.
+
+[flavor]
+dark  = "dark-bride"
+light = "ink-on-paper"

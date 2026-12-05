@@ -1,0 +1,102 @@
+# Yazi main configuration (~/.config/yazi/yazi.toml).
+# Only the diffs from Yazi's built-in defaults belong here.
+
+# Show dotfiles (hidden entries) in the file list by default.
+# Toggle at runtime with the "toggle_hidden" keymap bind. Set to "." by default.
+#show_hidden = truebrew install mediainfobrew install mediainfo
+
+
+[plugin]
+  # Remote (CIFS) mount: resolve MIME types from the file extension instead of
+  # shelling out to `file`.
+  #
+  # Why: the default fetcher for local paths is `mime.local`, which runs
+  #   file -bL --mime-type -- <every entry in the directory>
+  # and therefore reads the first bytes of every file. Over CIFS that is one
+  # network round trip per entry. `mime-ext.local` only looks at the name and
+  # extension, so it does no I/O at all.
+  #
+  # Note on the pattern: yazi treats a trailing slash in `url` as "directories
+  # only", so "/mnt/opopanax/**" (no slash) matches FILES only. Directories keep
+  # the cheap built-in `mime.dir`, which is what gives them their folder icon.
+  # This does not affect local paths: `mime.local` still runs everywhere else.
+  prepend_fetchers = [
+    { url = "/mnt/opopanax/**", run = "mime-ext.local", prio = "high", group = "mime" },
+  ]
+
+  prepend_preloaders = [
+     #no preview on remote
+#    {url = "/mnt/opopanax/**", run = "noop"},
+    # duckdb needs these to build its cached parquet summaries.
+    #
+    # Why: in its default "summarized" mode the previewer first draws a table
+    # of placeholders (the ⏱ glyphs) and then waits for the preloader to write
+    # the real per-column statistics to the preview cache. With no preloader
+    # entry that hand-off never happens, so the clock icons stay forever.
+    #
+    # Cost: yazi preloads every entry on the visible pages (roughly three
+    # screens), 2 at a time, and the plugin runs duckdb twice per file
+    # (standard + summarized cache). The summarized cache runs SUMMARIZE, which
+    # scans the whole file, so this is a background read of every visible data
+    # file. Results are cached (in the runtime preview dir, so they survive
+    # until reboot) and each file is only processed once. Only the four types
+    # below get preloaders: .db/.duckdb need none, because the plugin returns
+    # the table list directly for database files. 
+    #
+    # Limit: yazi allows 16 preloaders in total and 8 are built in. 
+    # Adding more than 16 rules here makes yazi refuse to
+    # start with "Preloaders exceed the limit of 16".
+    { url = "*.csv",    run = "duckdb" },
+    { url = "*.tsv",    run = "duckdb" },
+    { url = "*.json",   run = "duckdb" },
+    { url = "*.xlsx",   run = "duckdb" },
+    # Replace magick, image, video with mediainfo
+    # .srt subtitle, adobe illustrator, adobe photoshop file
+    { mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+  ]
+
+  prepend_previewers = [
+    # Uncomment for no preview on remote.
+    #
+    # The first rule covers files: previewing one means downloading it over
+    # CIFS, so it is simply never previewed.
+    #
+    # The second rule (trailing slash = directories only) covers directories.
+    # Without it, hovering a remote folder makes yazi load that folder for the
+    # preview pane, which stats every child; on this mount a cold stat costs
+    # ~12s, so that single hover can saturate the connection. Clicking into the
+    # folder still lists it normally.
+ #   {url = "/mnt/opopanax/**", run = "noop"},
+ #   {url = "/mnt/opopanax/**/", run = "noop"},
+
+
+    # Replace magick, image, video with mediainfo
+    { mime = "{audio,video,image}/*", run = "mediainfo"},
+
+    #duckdb for databases and tables
+    { url = "*.csv",    run = "duckdb" },
+    { url = "*.tsv",    run = "duckdb" },
+    { url = "*.json",   run = "duckdb" },
+    { url = "*.xlsx",   run = "duckdb" },
+    { url = "*.db",     run = "duckdb" },
+    { url = "*.duckdb", run = "duckdb" },
+
+## Figured this one out myself. Turns messy jellyfin nfo XML tags into colored, readable YAML in preview pane. 
+  { url = "*.nfo", run = 'piper -- xmlstarlet fo  -D "$1" | xq -j  | yq -y -C | /home/linuxbrew/.linuxbrew/bin/yh' },
+
+## This one too, strips **'s from markdown preview since the boldness is being shown.
+
+{ url = "*.md", run = 'piper -- batcat --color=always --plain -l md "$1" | sed -E "s/\*\*(.*?)\*\*/\x1b[31m\1\x1b[0m/g" | sed -E "s/\`(.*?)\`/\x1b[33m\x27\1\x27\x1b[0m/g" | fold -s |gum format --type="markdown"' }
+  
+  ]
+
+# There are more extensions, mime types which are supported by mediainfo.
+# Just add file's MIME type to `previewers`, `preloaders` above.
+
+
+
+
+##disable previews
+##[[plugin.prepend_previewers]]
+##url = "/mnt/remote/**"
+##run = "noop"

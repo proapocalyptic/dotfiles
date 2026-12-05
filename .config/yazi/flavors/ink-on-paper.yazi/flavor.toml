@@ -1,0 +1,197 @@
+# Ink on Paper for Yazi
+# Ported from ~/.config/kitty/themes/ink-on-paper.conf
+# Author: apathyrecharge — GPLv3
+#
+# The light counterpart to Dark Bride: the same jeweltone inks, darkened
+# for legibility on warm parchment. Colors are drawn only from the kitty
+# palette:
+#   bg #ebdbb2   fg #1c0a20   selection #D4A422   dim #5a4060
+#   red #c42040  brightred #e63060
+#   teal #1f6060 brown #7a4030
+#   amber #8a6200 brightamber #b07800
+#   purple #4A154B violet #6e1e70
+#   rose #941050 brightrose #b03070
+#   amberink #a06000 plum #5a1060
+#   offwhite #d5cfbe parchment #ebdbb2
+
+[mgr]
+# Current directory path — jewel violet, bold for hierarchy
+cwd = { fg = "#6e1e70", bold = true }
+
+# Search
+find_keyword  = { fg = "#941050", bold = true, italic = true, underline = true }
+find_position = { fg = "#4A154B", bg = "reset", bold = true, italic = true }
+
+# Symlink targets read as secondary information
+symlink_target = { fg = "#1f6060", italic = true }
+
+# Markers use solid blocks of the theme's signal colors
+marker_copied   = { fg = "#1f6060", bg = "#1f6060" }
+marker_cut      = { fg = "#c42040", bg = "#c42040" }
+marker_marked   = { fg = "#6e1e70", bg = "#6e1e70" }
+marker_selected = { fg = "#b07800", bg = "#b07800" }
+marker_symbol   = "│"
+
+# Counters invert the marker colors for legibility
+count_copied   = { fg = "#ebdbb2", bg = "#1f6060" }
+count_cut      = { fg = "#ebdbb2", bg = "#c42040" }
+count_selected = { fg = "#1c0a20", bg = "#D4A422" }
+
+# Borders are the muted plum, not body-text ink
+border_symbol = "│"
+border_style  = { fg = "#5a4060" }
+
+# Syntax highlighting comes from this flavor's tmtheme.xml
+syntect_theme = ""
+
+
+[tabs]
+active   = { fg = "#ebdbb2", bg = "#4A154B", bold = true }
+inactive = { fg = "#4A154B", bg = "#d5cfbe" }
+
+
+[mode]
+# Normal mode: slack-purple badge
+normal_main = { fg = "#ebdbb2", bg = "#4A154B", bold = true }
+normal_alt  = { fg = "#4A154B", bg = "#d5cfbe" }
+
+# Select mode: crimson ink
+select_main = { fg = "#ebdbb2", bg = "#c42040", bold = true }
+select_alt  = { fg = "#c42040", bg = "#d5cfbe" }
+
+# Unset mode: amber-brown warning
+unset_main = { fg = "#ebdbb2", bg = "#8a6200", bold = true }
+unset_alt  = { fg = "#8a6200", bg = "#d5cfbe" }
+
+
+[indicator]
+# Keep the stock reversed-video cursor; it inherits the entry's own color
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+
+
+[status]
+overall = {}
+
+# Permissions — each bit gets a distinct jewel ink
+perm_sep   = { fg = "#5a4060" }
+perm_type  = { fg = "#1f6060" }
+perm_read  = { fg = "#b07800" }
+perm_write = { fg = "#c42040" }
+perm_exec  = { fg = "#6e1e70" }
+
+# Progress bar
+progress_label  = { bold = true }
+progress_normal = { fg = "#1f6060", bg = "#d5cfbe" }
+progress_error  = { fg = "#ebdbb2", bg = "#c42040" }
+
+
+[which]
+border          = { fg = "#4A154B" }
+cols            = 3
+mask            = {}
+cand            = { fg = "#4A154B" }
+rest            = { fg = "#5a4060" }
+desc            = { fg = "#941050" }
+separator_style = { fg = "#5a4060" }
+
+
+[confirm]
+border  = { fg = "#4A154B" }
+title   = { fg = "#8a6200", bold = true }
+body    = {}
+list    = {}
+btn_yes = { fg = "#ebdbb2", bg = "#1f6060", bold = true }
+btn_no  = { fg = "#4A154B" }
+
+
+[spot]
+border   = { fg = "#4A154B" }
+title    = { fg = "#8a6200", bold = true }
+tbl_col  = { fg = "#4A154B" }
+tbl_cell = { fg = "#8a6200", reversed = true }
+
+
+[notify]
+title_info  = { fg = "#1f6060", bold = true }
+title_warn  = { fg = "#8a6200", bold = true }
+title_error = { fg = "#c42040", bold = true }
+
+
+[pick]
+border   = { fg = "#4A154B" }
+active   = { fg = "#941050", bold = true }
+inactive = { fg = "#4A154B" }
+
+
+[input]
+border   = { fg = "#4A154B" }
+title    = { fg = "#8a6200", bold = true }
+value    = { fg = "#1c0a20" }
+selected = { reversed = true }
+
+
+[cmp]
+border   = { fg = "#4A154B" }
+active   = { fg = "#1c0a20", bg = "#D4A422", bold = true }
+inactive = { fg = "#4A154B" }
+
+
+[tasks]
+border  = { fg = "#4A154B" }
+title   = { fg = "#8a6200", bold = true }
+hovered = { fg = "#941050", bold = true }
+
+
+[help]
+border  = { fg = "#4A154B" }
+chord   = { fg = "#a06000" }
+action  = { fg = "#1c0a20" }
+hovered = { fg = "#ebdbb2", bg = "#4A154B", bold = true }
+
+
+[filetype]
+rules = [
+	# Image — amber ink
+	{ mime = "**/image/*", fg = "#b07800" },
+	# Audio and video — rose ink
+	{ mime = "**/{audio,video}/*", fg = "#941050" },
+	# Archives — crimson ink
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#c42040" },
+	# Documents — amber-brown ink
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#a06000" },
+	# Unavailable virtual files — muted plum
+	{ mime = "vfs/{absent,stale}", fg = "#5a4060" },
+	# Broken links — crimson block
+	{ url = "*", is = "orphan", fg = "#ebdbb2", bg = "#c42040" },
+	# Executables — jewel teal
+	{ url = "*", is = "exec", fg = "#1f6060" },
+	# Dummy entries — crimson block
+	{ url = "*", is = "dummy", bg = "#c42040" },
+	{ url = "*/", is = "dummy", bg = "#c42040" },
+	# Directories — slack purple fallback
+	{ url = "*/", fg = "#4A154B" },
+]
+
+
+[icon]
+# Only the fallback conditions are overridden so default file/extension
+# icons keep their upstream glyphs while matching the parchment palette.
+conds = [
+	# Special files
+	{ if = "orphan", text = "\uF127", fg = "#c42040" },
+	{ if = "link", text = "\uF481", fg = "#4A154B" },
+	{ if = "block", text = "\uF0C9", fg = "#8a6200" },
+	{ if = "char", text = "\uF1C0", fg = "#8a6200" },
+	{ if = "fifo", text = "\uF1D1", fg = "#8a6200" },
+	{ if = "sock", text = "\uF1E4", fg = "#8a6200" },
+	{ if = "sticky", text = "\uF08D", fg = "#8a6200" },
+	{ if = "dummy", text = "\uF057", fg = "#c42040" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "\uE5FE", fg = "#941050" },
+	{ if = "dir", text = "\uE5FF", fg = "#4A154B" },
+	{ if = "exec", text = "\uF489", fg = "#1f6060" },
+	{ if = "!dir", text = "\uF15B", fg = "#4A154B" },
+]
